@@ -1,0 +1,102 @@
+{
+ "summary": {
+  "repo": "JinnZ2/Bio-Grid-American-Manufacturing-",
+  "base_commit": "a3ab991f6f23d94dffbd8e582d922d99cab0f473",
+  "date": "2026-12-01",
+  "scanner": "numcheck.py (copy in JinnZ2/Living-Intelligence-Database audit/number-provenance-2026-12-01)",
+  "status": "PROPOSED",
+  "counts": {
+   "UNSOURCED": 4
+  },
+  "kind_hint_counts": {
+   "DESIGN_OR_EXAMPLE": 2,
+   "CLAIM_VALUE": 2
+  },
+  "computed_output_excluded": {
+   "values": 0,
+   "files": 0
+  },
+  "values_edited": 0
+ },
+ "rows": [
+  {
+   "id": "NP-001",
+   "file": "src/config/parameters.json",
+   "json_path": "pheromone_strength",
+   "value": 0.5,
+   "candidate_class": "UNSOURCED",
+   "signals": [],
+   "kind_hint": "DESIGN_OR_EXAMPLE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED"
+  },
+  {
+   "id": "NP-002",
+   "file": "src/config/parameters.json",
+   "json_path": "randomness_factor",
+   "value": 0.3,
+   "candidate_class": "UNSOURCED",
+   "signals": [],
+   "kind_hint": "DESIGN_OR_EXAMPLE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED"
+  },
+  {
+   "id": "NP-003",
+   "file": "data/cost_basis_2026.json",
+   "json_path": "national_context.us_generation_2026_forecast_twh.growth_rate",
+   "value": 0.024,
+   "candidate_class": "UNSOURCED",
+   "signals": [
+    "PRECISION_EXCESS"
+   ],
+   "kind_hint": "CLAIM_VALUE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED"
+  },
+  {
+   "id": "NP-004",
+   "file": "data/transition_basis_2026.json",
+   "json_path": "_effort_model.cost_weight",
+   "value": 1.0,
+   "candidate_class": "UNSOURCED",
+   "signals": [],
+   "kind_hint": "CLAIM_VALUE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED"
+  }
+ ],
+ "computed_output_files": {}
+}
