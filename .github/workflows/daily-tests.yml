@@ -1,0 +1,33 @@
+# Daily baseline run of the Python model tests across Python versions. Reports pass/fail; fixes nothing.
+# Same Python steps as ci.yml; Node tests stay on ci.yml.
+name: Daily tests
+on:
+  schedule:
+    - cron: "0 11 * * *"   # daily, 05:00 CST
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/daily-tests.yml"
+jobs:
+  test:
+    # 3.9 has no build for the newest runner image (Ubuntu 26.04), so it runs on 24.04
+    runs-on: ${{ matrix.python-version == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.13", "3.x"]   # 3.x = newest stable
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python --version
+      - name: Python model tests
+        run: python Waste-management/test_eta_sensitivity.py
+      - name: Economics derivation must run
+        run: python tools/derive_economics.py --json > /dev/null
+      - name: Transition model must run
+        run: |
+          python tools/transition_pathways.py --json > /dev/null
+          python tools/transition_pathways.py --strategies > /dev/null
+          python tools/transition_pathways.py --sensitivity > /dev/null
